@@ -1,0 +1,1252 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+/* ===================== HERO ===================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(165deg, var(--cream) 0%, var(--blush-light) 40%, var(--cream-deep) 70%, var(--sage-pale) 100%);
+    padding: 0 3rem;
+}
+
+.hero-blob-1 {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--blush-light) 60%, rgba(234, 189, 165, 0.3) 100%);
+    animation: blobMorph 18s ease-in-out infinite;
+    top: -10%;
+    right: -5%;
+    opacity: 0.45;
+    filter: blur(2px);
+}
+
+.hero-blob-2 {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: linear-gradient(135deg, var(--sage-light) 0%, var(--sage-pale) 100%);
+    animation: blobMorph 22s ease-in-out infinite reverse;
+    bottom: -8%;
+    left: -3%;
+    opacity: 0.35;
+    filter: blur(1px);
+}
+
+.hero-blob-3 {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, var(--marigold-light) 0%, rgba(212, 160, 55, 0.2) 100%);
+    animation: blobMorph 15s ease-in-out infinite, softFloat 10s ease-in-out infinite;
+    top: 30%;
+    right: 25%;
+    opacity: 0.3;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
+    padding: 2rem 0;
+}
+
+.hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1.5px;
+    background: var(--terracotta);
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--charcoal);
+    margin-bottom: 1.8rem;
+    font-optical-sizing: auto;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.hero-title em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+}
+
+.hero-subtitle {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--charcoal-soft);
+    max-width: 440px;
+    margin-bottom: 2.8rem;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.hero-jar {
+    width: 360px;
+    height: 420px;
+    background: linear-gradient(170deg, #FFFDF9 0%, #F5EDE3 50%, #E8DDD0 100%);
+    border-radius: 20px 20px 40px 40px;
+    position: relative;
+    box-shadow:
+        0 30px 80px rgba(44, 36, 25, 0.12),
+        0 10px 30px rgba(44, 36, 25, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    animation: softFloat 6s ease-in-out infinite;
+}
+
+.hero-jar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 55px;
+    background: linear-gradient(to bottom, var(--sage), var(--sage-light));
+    border-radius: 20px 20px 0 0;
+}
+
+.hero-jar::after {
+    content: '';
+    position: absolute;
+    top: 55px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--marigold), transparent);
+}
+
+.jar-label {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 1.5rem;
+}
+
+.jar-label-brand {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.jar-label-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+}
+
+.jar-label-divider {
+    width: 50px;
+    height: 1px;
+    background: var(--blush);
+    margin: 0 auto 1rem;
+}
+
+.jar-label-type {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--charcoal-soft);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+}
+
+.jar-label-weight {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(44, 36, 25, 0.4);
+    font-weight: 500;
+}
+
+.hero-badge {
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: var(--marigold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(212, 160, 55, 0.3);
+    animation: softFloat 5s ease-in-out 1s infinite;
+}
+
+.hero-badge-text {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-style: italic;
+    color: white;
+    text-align: center;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.hero-badge-text strong {
+    display: block;
+    font-size: 0.65rem;
+    font-family: var(--font-body);
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+/* ===================== MARQUEE ===================== */
+.marquee-section {
+    background: var(--charcoal);
+    padding: 1.1rem 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.marquee-track {
+    display: flex;
+    animation: marqueeScroll 30s linear infinite;
+    width: max-content;
+}
+
+.marquee-item {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(254, 247, 238, 0.5);
+    padding: 0 2.5rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.marquee-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ===================== STORY SECTION ===================== */
+.story-section {
+    background: var(--ivory);
+}
+
+.story-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.story-visual {
+    position: relative;
+}
+
+.story-img-frame {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(150deg, var(--cream-deep) 0%, var(--blush-light) 50%, var(--sage-pale) 100%);
+    border-radius: 200px 200px 30px 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(44, 36, 25, 0.08);
+}
+
+.story-img-frame::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(44, 36, 25, 0.06);
+    border-radius: 190px 190px 20px 20px;
+}
+
+.story-img-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    color: rgba(44, 36, 25, 0.07);
+    font-style: italic;
+}
+
+.story-float-card {
+    position: absolute;
+    bottom: -20px;
+    right: -30px;
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(44, 36, 25, 0.1);
+    animation: softFloat 7s ease-in-out infinite;
+}
+
+.story-float-number {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--terracotta);
+    line-height: 1;
+}
+
+.story-float-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    font-weight: 500;
+}
+
+.story-content .section-heading {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    margin-bottom: 1.5rem;
+}
+
+.story-content .section-heading em {
+    font-style: italic;
+    color: var(--terracotta);
+}
+
+.story-body {
+    font-size: 1rem;
+    color: var(--charcoal-soft);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.story-stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(44, 36, 25, 0.08);
+}
+
+.story-stat-value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.story-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+    font-weight: 500;
+}
+
+/* ===================== PRODUCTS ===================== */
+.products-section {
+    background: linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%);
+}
+
+.products-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+}
+
+.products-header .section-heading {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+.products-header p {
+    color: var(--charcoal-soft);
+    font-size: 1.02rem;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(44, 36, 25, 0.12);
+}
+
+.product-card-img {
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:nth-child(1) .product-card-img {
+    background: linear-gradient(135deg, var(--blush-light) 0%, var(--cream-deep) 100%);
+}
+
+.product-card:nth-child(2) .product-card-img {
+    background: linear-gradient(135deg, var(--sage-pale) 0%, var(--cream-deep) 100%);
+}
+
+.product-card:nth-child(3) .product-card-img {
+    background: linear-gradient(135deg, var(--marigold-light) 20%, var(--cream-deep) 100%);
+}
+
+.product-card-img-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-jar-mini {
+    width: 140px;
+    height: 170px;
+    background: linear-gradient(170deg, #FFFDF9, #F0E8DD);
+    border-radius: 12px 12px 24px 24px;
+    box-shadow: 0 12px 30px rgba(44, 36, 25, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-jar-mini {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.product-jar-mini::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    border-radius: 12px 12px 0 0;
+}
+
+.product-card:nth-child(1) .product-jar-mini::before {
+    background: linear-gradient(to bottom, var(--sage), var(--sage-light));
+}
+
+.product-card:nth-child(2) .product-jar-mini::before {
+    background: linear-gradient(to bottom, var(--terracotta), var(--terracotta-light));
+}
+
+.product-card:nth-child(3) .product-jar-mini::before {
+    background: linear-gradient(to bottom, var(--marigold), var(--marigold-light));
+}
+
+.product-jar-mini-label {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    color: var(--charcoal);
+    margin-top: 0.5rem;
+    letter-spacing: -0.01em;
+}
+
+.product-card-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: white;
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    box-shadow: 0 2px 10px rgba(44, 36, 25, 0.08);
+}
+
+.product-card-body {
+    padding: 1.8rem;
+}
+
+.product-card-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
+}
+
+.product-card-desc {
+    font-size: 0.85rem;
+    color: var(--charcoal-soft);
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+}
+
+.product-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-card-price {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--charcoal);
+}
+
+.product-card-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.product-card-btn:hover {
+    background: var(--terracotta);
+    transform: scale(1.1);
+}
+
+.product-card-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* ===================== BENEFITS ===================== */
+.benefits-section {
+    background: var(--charcoal);
+    color: var(--cream);
+    overflow: hidden;
+    position: relative;
+}
+
+.benefits-section::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: var(--cream);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.benefits-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.benefits-header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+}
+
+.benefits-header .section-label {
+    color: var(--blush);
+}
+
+.benefits-header .section-heading {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--cream);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.benefit-card {
+    background: rgba(254, 247, 238, 0.04);
+    border: 1px solid rgba(254, 247, 238, 0.06);
+    border-radius: 20px;
+    padding: 2.5rem 1.8rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.benefit-card:nth-child(1)::before { background: var(--terracotta); }
+.benefit-card:nth-child(2)::before { background: var(--sage-light); }
+.benefit-card:nth-child(3)::before { background: var(--marigold); }
+.benefit-card:nth-child(4)::before { background: var(--blush); }
+
+.benefit-card:hover {
+    background: rgba(254, 247, 238, 0.07);
+    transform: translateY(-4px);
+}
+
+.benefit-card:hover::before {
+    opacity: 1;
+}
+
+.benefit-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+}
+
+.benefit-card:nth-child(1) .benefit-icon { background: rgba(196, 87, 58, 0.15); }
+.benefit-card:nth-child(2) .benefit-icon { background: rgba(126, 158, 113, 0.15); }
+.benefit-card:nth-child(3) .benefit-icon { background: rgba(212, 160, 55, 0.15); }
+.benefit-card:nth-child(4) .benefit-icon { background: rgba(234, 189, 165, 0.15); }
+
+.benefit-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+}
+
+.benefit-text {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(254, 247, 238, 0.5);
+}
+
+/* ===================== USES RIBBON ===================== */
+.uses-section {
+    padding: 6rem 3rem;
+    background: var(--cream);
+}
+
+.uses-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.uses-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.uses-header .section-heading {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+
+.uses-header .section-heading em {
+    font-style: italic;
+    color: var(--terracotta);
+}
+
+.uses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.use-card {
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(44, 36, 25, 0.06);
+    background: var(--ivory);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.use-card:hover {
+    border-color: var(--blush);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(44, 36, 25, 0.06);
+}
+
+.use-card-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--cream-deep);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.4s ease;
+}
+
+.use-card:hover .use-card-number {
+    color: var(--blush);
+}
+
+.use-card-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.6rem;
+}
+
+.use-card-text {
+    font-size: 0.88rem;
+    color: var(--charcoal-soft);
+    line-height: 1.7;
+}
+
+/* ===================== NEWSLETTER ===================== */
+.newsletter-section {
+    padding: 7rem 3rem;
+    background: linear-gradient(160deg, var(--blush-light) 0%, var(--cream-deep) 40%, var(--sage-pale) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.newsletter-blob {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.25);
+    animation: blobMorph 20s ease-in-out infinite;
+    top: -100px;
+    right: -100px;
+    filter: blur(3px);
+}
+
+.newsletter-inner {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.newsletter-inner .section-heading {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    margin-bottom: 1rem;
+}
+
+.newsletter-inner .section-heading em {
+    font-style: italic;
+    color: var(--terracotta);
+}
+
+.newsletter-subtitle {
+    font-size: 1rem;
+    color: var(--charcoal-soft);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.8rem;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.newsletter-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 1.5px solid rgba(44, 36, 25, 0.1);
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    color: var(--charcoal);
+}
+
+.newsletter-input::placeholder {
+    color: rgba(44, 36, 25, 0.35);
+}
+
+.newsletter-input:focus {
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(196, 87, 58, 0.1);
+}
+
+.newsletter-btn {
+    padding: 1rem 2rem;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.newsletter-btn:hover {
+    background: var(--terracotta);
+    transform: translateY(-1px);
+}
+
+.newsletter-note {
+    font-size: 0.75rem;
+    color: var(--charcoal-soft);
+    margin-top: 1rem;
+    opacity: 0.6;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-actions {
+        justify-content: center;
+    }
+    .hero-visual {
+        display: none;
+    }
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 0 1.5rem;
+        min-height: 85vh;
+    }
+    .hero-eyebrow {
+        justify-content: center;
+    }
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    .uses-grid {
+        grid-template-columns: 1fr;
+    }
+    .newsletter-form {
+        flex-direction: column;
+    }
+    .story-float-card {
+        right: 10px;
+        bottom: -10px;
+    }
+}
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    <div class="hero-blob-3"></div>
+
+    <div class="hero-content">
+        <div class="hero-text">
+            <span class="hero-eyebrow">Heritage Pork Tallow</span>
+            <h1 class="hero-title">
+                The fat your<br>
+                great&#8209;grandmother<br>
+                <em>swore&nbsp;by.</em>
+            </h1>
+            <p class="hero-subtitle">
+                Saindoux is pure, pasture-raised pork tallow — one single ingredient, rendered with care. The cleanest cooking fat your kitchen has been missing.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'store:shop' %}" class="btn btn-primary">Shop Now</a>
+                <a href="{% url 'store:about' %}" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-jar">
+                <div class="jar-label">
+                    <div class="jar-label-brand">Saindoux</div>
+                    <div class="jar-label-sub">Pork Tallow</div>
+                    <div class="jar-label-divider"></div>
+                    <div class="jar-label-type">Pure Rendered</div>
+                    <div class="jar-label-weight">14 oz &middot; 397g</div>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <span class="hero-badge-text">
+                    <strong>Single</strong>
+                    Ingredient
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+    <div class="marquee-track">
+        <span class="marquee-item">Pasture-Raised <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Single Ingredient <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Non-GMO <span class="marquee-dot"></span></span>
+        <span class="marquee-item">High Smoke Point <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Whole30 Approved <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Keto Friendly <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Small Batch <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Ancestral Wisdom <span class="marquee-dot"></span></span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee-item">Pasture-Raised <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Single Ingredient <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Non-GMO <span class="marquee-dot"></span></span>
+        <span class="marquee-item">High Smoke Point <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Whole30 Approved <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Keto Friendly <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Small Batch <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Ancestral Wisdom <span class="marquee-dot"></span></span>
+    </div>
+</div>
+
+<!-- Story -->
+<section class="section story-section">
+    <div class="story-grid">
+        <div class="story-visual reveal">
+            <div class="story-img-frame">
+                <div class="story-img-inner">S</div>
+            </div>
+            <div class="story-float-card">
+                <div class="story-float-number">1</div>
+                <div class="story-float-label">Single Ingredient</div>
+            </div>
+        </div>
+        <div class="story-content">
+            <span class="section-label reveal">Our Story</span>
+            <h2 class="section-heading reveal">
+                Before seed oils,<br>there was <em>saindoux.</em>
+            </h2>
+            <p class="story-body reveal">
+                For centuries, kitchens around the world relied on rendered animal fats for cooking. Saindoux — the French word for lard — was a pantry staple prized for its versatility, flavor, and purity. We're bringing that wisdom back, sourced exclusively from pasture-raised heritage pigs and rendered in small batches.
+            </p>
+            <p class="story-body reveal">
+                No chemicals. No processing. No seed oils. Just pure, traditional pork tallow the way it was always meant to be.
+            </p>
+            <div class="story-stats reveal">
+                <div>
+                    <div class="story-stat-value">400&deg;F</div>
+                    <div class="story-stat-label">Smoke Point</div>
+                </div>
+                <div>
+                    <div class="story-stat-value">Zero</div>
+                    <div class="story-stat-label">Additives</div>
+                </div>
+                <div>
+                    <div class="story-stat-value">100%</div>
+                    <div class="story-stat-label">Pasture-Raised</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="section products-section">
+    <div class="products-header">
+        <span class="section-label reveal">The Collection</span>
+        <h2 class="section-heading reveal">Made simple. Made&nbsp;pure.</h2>
+        <p class="reveal">Every jar of Saindoux starts with one ingredient from farms you can trust.</p>
+    </div>
+
+    <div class="products-grid">
+        {% if products %}
+            {% for product in products %}
+            <div class="product-card reveal">
+                <div class="product-card-img">
+                    <div class="product-card-img-inner">
+                        <div class="product-jar-mini">
+                            <span class="product-jar-mini-label">Saindoux</span>
+                        </div>
+                    </div>
+                    {% if product.is_featured %}<span class="product-card-tag">Bestseller</span>{% endif %}
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-name">{{ product.name }}</h3>
+                    <p class="product-card-desc">{{ product.tagline }}</p>
+                    <div class="product-card-footer">
+                        <span class="product-card-price">${{ product.price }}</span>
+                        <button class="product-card-btn" aria-label="Add to cart">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <!-- Fallback display products when DB is empty -->
+            <div class="product-card reveal">
+                <div class="product-card-img">
+                    <div class="product-card-img-inner">
+                        <div class="product-jar-mini">
+                            <span class="product-jar-mini-label">Saindoux</span>
+                        </div>
+                    </div>
+                    <span class="product-card-tag">Bestseller</span>
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-name">Classic Rendered</h3>
+                    <p class="product-card-desc">Our signature pork tallow. Pure, versatile, perfect for everyday cooking.</p>
+                    <div class="product-card-footer">
+                        <span class="product-card-price">$18</span>
+                        <button class="product-card-btn" aria-label="Add to cart">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-card-img">
+                    <div class="product-card-img-inner">
+                        <div class="product-jar-mini">
+                            <span class="product-jar-mini-label">Saindoux</span>
+                        </div>
+                    </div>
+                    <span class="product-card-tag">New</span>
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-name">Herb-Infused</h3>
+                    <p class="product-card-desc">Rosemary & thyme gently steeped into our tallow. Roast anything beautifully.</p>
+                    <div class="product-card-footer">
+                        <span class="product-card-price">$22</span>
+                        <button class="product-card-btn" aria-label="Add to cart">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card reveal">
+                <div class="product-card-img">
+                    <div class="product-card-img-inner">
+                        <div class="product-jar-mini">
+                            <span class="product-jar-mini-label">Saindoux</span>
+                        </div>
+                    </div>
+                    <span class="product-card-tag">Limited</span>
+                </div>
+                <div class="product-card-body">
+                    <h3 class="product-card-name">Leaf Lard Reserve</h3>
+                    <p class="product-card-desc">The purest grade. Silky and mild — the baker's secret for flaky pastry.</p>
+                    <div class="product-card-footer">
+                        <span class="product-card-price">$28</span>
+                        <button class="product-card-btn" aria-label="Add to cart">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="section benefits-section">
+    <div class="benefits-inner">
+        <div class="benefits-header">
+            <span class="section-label reveal">Why Pork Tallow</span>
+            <h2 class="section-heading reveal">Nature already perfected<br>your cooking fat.</h2>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">&#9790;</div>
+                <h3 class="benefit-title">High Smoke Point</h3>
+                <p class="benefit-text">At 400&deg;F, Saindoux stays stable where seed oils break down. Sear, fry, and roast without worry.</p>
+            </div>
+
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">&#9752;</div>
+                <h3 class="benefit-title">One Ingredient</h3>
+                <p class="benefit-text">Just rendered pork fat from pasture-raised pigs. No preservatives, no additives, no mystery.</p>
+            </div>
+
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">&#10022;</div>
+                <h3 class="benefit-title">Rich in Vitamin D</h3>
+                <p class="benefit-text">One of the few dietary sources of naturally occurring Vitamin D. Your body knows what to do with real food.</p>
+            </div>
+
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">&#10047;</div>
+                <h3 class="benefit-title">Ancestral Nutrition</h3>
+                <p class="benefit-text">Traditional cultures prized animal fats for centuries. We're not reinventing — we're remembering.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Uses -->
+<section class="uses-section">
+    <div class="uses-inner">
+        <div class="uses-header">
+            <span class="section-label reveal">Endlessly Versatile</span>
+            <h2 class="section-heading reveal">One jar, <em>a thousand</em> uses.</h2>
+        </div>
+
+        <div class="uses-grid">
+            <div class="use-card reveal">
+                <div class="use-card-number">01</div>
+                <h3 class="use-card-title">Frying & Searing</h3>
+                <p class="use-card-text">Golden, crispy results every time. From pan-fried eggs to the perfect steak sear.</p>
+            </div>
+
+            <div class="use-card reveal">
+                <div class="use-card-number">02</div>
+                <h3 class="use-card-title">Baking & Pastry</h3>
+                <p class="use-card-text">The secret behind impossibly flaky pie crusts, tender biscuits, and buttery cookies.</p>
+            </div>
+
+            <div class="use-card reveal">
+                <div class="use-card-number">03</div>
+                <h3 class="use-card-title">Roasting Vegetables</h3>
+                <p class="use-card-text">Toss your seasonal veg in a spoonful. Caramelized edges, creamy centers.</p>
+            </div>
+
+            <div class="use-card reveal">
+                <div class="use-card-number">04</div>
+                <h3 class="use-card-title">Seasoning Cast Iron</h3>
+                <p class="use-card-text">Builds a gorgeous, non-stick patina naturally. The way it's always been done.</p>
+            </div>
+
+            <div class="use-card reveal">
+                <div class="use-card-number">05</div>
+                <h3 class="use-card-title">Confit & Preservation</h3>
+                <p class="use-card-text">Slow-cook duck legs, garlic, or anything you love in a bath of pure tallow.</p>
+            </div>
+
+            <div class="use-card reveal">
+                <div class="use-card-number">06</div>
+                <h3 class="use-card-title">Skincare & Body</h3>
+                <p class="use-card-text">Tallow is biocompatible with human skin. Use it as a deeply nourishing balm.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter-section">
+    <div class="newsletter-blob"></div>
+    <div class="newsletter-inner">
+        <span class="section-label reveal">Join the Kitchen</span>
+        <h2 class="section-heading reveal">Recipes, rituals &<br><em>first dibs.</em></h2>
+        <p class="newsletter-subtitle reveal">Get early access to new products, seasonal recipes, and a 10% welcome discount.</p>
+        <form class="newsletter-form reveal" method="post" action="{% url 'store:newsletter_signup' %}">
+            {% csrf_token %}
+            <input type="email" name="email" class="newsletter-input" placeholder="Your email address" required>
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+        <p class="newsletter-note reveal">No spam, ever. Unsubscribe anytime.</p>
+    </div>
+</section>
+
+{% endblock %}

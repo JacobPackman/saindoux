@@ -1,0 +1,187 @@
+{% extends "store/base.html" %}
+
+{% block title %}Our Story{% endblock %}
+
+{% block extra_css %}
+.about-hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 3rem 4rem;
+    background: linear-gradient(165deg, var(--cream) 0%, var(--blush-light) 50%, var(--sage-pale) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-hero-blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.2);
+    animation: blobMorph 20s ease-in-out infinite;
+    top: -150px;
+    right: -100px;
+}
+
+.about-hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+}
+
+.about-hero-content .section-heading {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+}
+
+.about-hero-content .section-heading em {
+    font-style: italic;
+    color: var(--terracotta);
+}
+
+.about-hero-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--charcoal-soft);
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.about-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+}
+
+.about-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 1.2rem;
+    margin-top: 3rem;
+}
+
+.about-body h3:first-child {
+    margin-top: 0;
+}
+
+.about-body h3 em {
+    font-style: italic;
+    color: var(--terracotta);
+}
+
+.about-body p {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--charcoal-soft);
+    margin-bottom: 1.2rem;
+}
+
+.about-values {
+    background: var(--charcoal);
+    padding: 6rem 3rem;
+}
+
+.about-values-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    text-align: center;
+}
+
+.about-value-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--terracotta);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+}
+
+.about-value-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blush);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.about-value-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(254, 247, 238, 0.5);
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 7rem 1.5rem 3rem;
+    }
+    .about-body {
+        padding: 3rem 1.5rem;
+    }
+    .about-values-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+    <div class="about-hero-blob"></div>
+    <div class="about-hero-content">
+        <span class="section-label">Our Story</span>
+        <h1 class="section-heading">We didn't invent<br>anything <em>new.</em></h1>
+        <p class="about-hero-subtitle">We just remembered what kitchens already knew for centuries — and brought it back for yours.</p>
+    </div>
+</section>
+
+<div class="about-body">
+    <h3>Before the <em>shortcuts.</em></h3>
+    <p>
+        Before highly processed seed oils dominated supermarket shelves, every kitchen had a jar of rendered fat by the stove. In France, it was called <em>saindoux</em>. In Mexican kitchens, <em>manteca</em>. In your grandmother's kitchen, simply lard. It was the original cooking fat — stable, flavorful, and pure.
+    </p>
+    <p>
+        Somewhere along the way, industrial food production convinced us to replace this ancestral staple with chemically extracted vegetable oils. We think it's time to go back.
+    </p>
+
+    <h3>How we <em>make it.</em></h3>
+    <p>
+        We source exclusively from small, pasture-raised heritage pig farms. Our tallow is slowly rendered in small batches at low temperatures, preserving its naturally occurring nutrients — including Vitamin D, which is rare in dietary sources.
+    </p>
+    <p>
+        There are no additives. No deodorizers. No bleaching. What you get is exactly what it is: pure, rendered pork fat. One ingredient, done right.
+    </p>
+
+    <h3>Why it <em>matters.</em></h3>
+    <p>
+        Every jar of Saindoux is a small act of food sovereignty — a choice to cook with something your body actually recognizes. We believe the best ingredients don't need a nutrition label longer than one line.
+    </p>
+</div>
+
+<section class="about-values">
+    <div class="about-values-inner">
+        <div class="reveal">
+            <div class="about-value-number">1</div>
+            <div class="about-value-label">Ingredient</div>
+            <div class="about-value-text">Pasture-raised pork fat. That's the whole list.</div>
+        </div>
+        <div class="reveal">
+            <div class="about-value-number">72hr</div>
+            <div class="about-value-label">Slow Render</div>
+            <div class="about-value-text">Low and slow to preserve nutrients and purity.</div>
+        </div>
+        <div class="reveal">
+            <div class="about-value-number">&infin;</div>
+            <div class="about-value-label">Uses</div>
+            <div class="about-value-text">Frying, baking, roasting, skincare, seasoning, and beyond.</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

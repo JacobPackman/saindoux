@@ -1,0 +1,285 @@
+{% extends "store/base.html" %}
+
+{% block title %}Shop{% endblock %}
+
+{% block extra_css %}
+.shop-hero {
+    padding: 10rem 3rem 4rem;
+    text-align: center;
+    background: linear-gradient(165deg, var(--cream) 0%, var(--cream-deep) 100%);
+}
+
+.shop-hero .section-heading {
+    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+    margin-bottom: 1rem;
+}
+
+.shop-hero .section-heading em {
+    font-style: italic;
+    color: var(--terracotta);
+}
+
+.shop-hero p {
+    color: var(--charcoal-soft);
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.shop-grid-section {
+    padding: 3rem 3rem 7rem;
+    background: var(--cream);
+}
+
+.shop-products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.shop-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+
+.shop-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(44, 36, 25, 0.1);
+}
+
+.shop-card-img {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-card:nth-child(3n+1) .shop-card-img {
+    background: linear-gradient(135deg, var(--blush-light), var(--cream-deep));
+}
+
+.shop-card:nth-child(3n+2) .shop-card-img {
+    background: linear-gradient(135deg, var(--sage-pale), var(--cream-deep));
+}
+
+.shop-card:nth-child(3n+3) .shop-card-img {
+    background: linear-gradient(135deg, var(--marigold-light) 20%, var(--cream-deep));
+}
+
+.shop-jar {
+    width: 140px;
+    height: 170px;
+    background: linear-gradient(170deg, #FFFDF9, #F0E8DD);
+    border-radius: 12px 12px 24px 24px;
+    box-shadow: 0 12px 30px rgba(44, 36, 25, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    color: var(--charcoal);
+    position: relative;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shop-card:hover .shop-jar {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.shop-jar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--sage), var(--sage-light));
+    border-radius: 12px 12px 0 0;
+}
+
+.shop-card-body {
+    padding: 2rem;
+}
+
+.shop-card-name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.3rem;
+}
+
+.shop-card-tagline {
+    font-size: 0.85rem;
+    color: var(--charcoal-soft);
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+.shop-card-size {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(44, 36, 25, 0.4);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.shop-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shop-card-price {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--charcoal);
+}
+
+.shop-add-btn {
+    padding: 0.65rem 1.6rem;
+    background: var(--charcoal);
+    color: var(--cream);
+    border: none;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.shop-add-btn:hover {
+    background: var(--terracotta);
+}
+
+.shop-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    grid-column: 1 / -1;
+}
+
+.shop-empty p {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--charcoal-soft);
+    font-style: italic;
+}
+
+@media (max-width: 1024px) {
+    .shop-products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .shop-hero {
+        padding: 8rem 1.5rem 3rem;
+    }
+    .shop-grid-section {
+        padding: 2rem 1.5rem 5rem;
+    }
+    .shop-products {
+        grid-template-columns: 1fr;
+    }
+}
+{% endblock %}
+
+{% block content %}
+<section class="shop-hero">
+    <span class="section-label">The Collection</span>
+    <h1 class="section-heading">Pure tallow,<br><em>your way.</em></h1>
+    <p>Every jar is small-batch rendered from pasture-raised heritage pork. Choose your favorite.</p>
+</section>
+
+<section class="shop-grid-section">
+    <div class="shop-products">
+        {% if products %}
+            {% for product in products %}
+            <div class="shop-card reveal">
+                <div class="shop-card-img">
+                    <div class="shop-jar">Saindoux</div>
+                </div>
+                <div class="shop-card-body">
+                    <h2 class="shop-card-name">{{ product.name }}</h2>
+                    <p class="shop-card-tagline">{{ product.tagline }}</p>
+                    <p class="shop-card-size">{{ product.size_oz }} oz</p>
+                    <div class="shop-card-footer">
+                        <span class="shop-card-price">${{ product.price }}</span>
+                        <button class="shop-add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="shop-card reveal">
+                <div class="shop-card-img">
+                    <div class="shop-jar">Saindoux</div>
+                </div>
+                <div class="shop-card-body">
+                    <h2 class="shop-card-name">Classic Rendered</h2>
+                    <p class="shop-card-tagline">Our signature pork tallow. Pure, versatile, and perfect for everyday cooking.</p>
+                    <p class="shop-card-size">14 oz</p>
+                    <div class="shop-card-footer">
+                        <span class="shop-card-price">$18</span>
+                        <button class="shop-add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-card reveal">
+                <div class="shop-card-img">
+                    <div class="shop-jar">Saindoux</div>
+                </div>
+                <div class="shop-card-body">
+                    <h2 class="shop-card-name">Herb-Infused</h2>
+                    <p class="shop-card-tagline">Rosemary & thyme gently steeped into our tallow. Roast anything beautifully.</p>
+                    <p class="shop-card-size">14 oz</p>
+                    <div class="shop-card-footer">
+                        <span class="shop-card-price">$22</span>
+                        <button class="shop-add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-card reveal">
+                <div class="shop-card-img">
+                    <div class="shop-jar">Saindoux</div>
+                </div>
+                <div class="shop-card-body">
+                    <h2 class="shop-card-name">Leaf Lard Reserve</h2>
+                    <p class="shop-card-tagline">The purest grade. Silky and mild — the baker's secret for flaky pastry.</p>
+                    <p class="shop-card-size">14 oz</p>
+                    <div class="shop-card-footer">
+                        <span class="shop-card-price">$28</span>
+                        <button class="shop-add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-card reveal">
+                <div class="shop-card-img">
+                    <div class="shop-jar">Saindoux</div>
+                </div>
+                <div class="shop-card-body">
+                    <h2 class="shop-card-name">Starter Trio</h2>
+                    <p class="shop-card-tagline">One of each — Classic, Herb-Infused, and Leaf Lard. The perfect introduction.</p>
+                    <p class="shop-card-size">3 &times; 7 oz</p>
+                    <div class="shop-card-footer">
+                        <span class="shop-card-price">$38</span>
+                        <button class="shop-add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
